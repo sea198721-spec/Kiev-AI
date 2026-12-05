@@ -1,24 +1,30 @@
-# KLEV AI — starter 0.1
+# KLEV AI — starter
 
-Первая заготовка PWA для iPhone: тёмный интерфейс, SVG-аватар, чат через OpenAI Responses API, проверка конфигурации, Service Worker и экспериментальный голосовой ввод через SpeechRecognition браузера.
+Mobile-first prototype for the KLEV AI virtual pet.
 
-## Требования
-- Node.js 20+
-- OpenAI API key с включённым биллингом API
+## Included
+- White pet card and a round black fluffy mascot (high-resolution PNG 3D-style mascot).
+- Food, sleep and play controls.
+- Pet status meters saved locally in the browser.
+- Chat interface placeholder.
+- PWA manifest and service worker.
 
-## Запуск локально
-1. Скопируйте `.env.example` в `.env`.
-2. Вставьте API-ключ в `OPENAI_API_KEY`.
-3. При необходимости измените `OPENAI_MODEL`.
-4. Выполните `npm install` и `npm start`.
-5. Откройте `http://localhost:3000`.
+## Important limitations
+This starter is a web prototype, **not** a native iOS app or a real iOS Home Screen widget. A real iOS widget must later be implemented with SwiftUI + WidgetKit and built/signatured on macOS (locally or through a cloud Mac).
+The chat currently uses a demo response. No AI provider, account system, cloud memory, push notifications, or voice service is connected yet.
 
-Для установки на iPhone сайт должен быть опубликован по HTTPS. Откройте адрес в Safari → Поделиться → На экран «Домой».
+## Run
+Serve this folder from an HTTPS static host or local web server. Do not open `index.html` as a `file://` URL because the service worker requires a web origin.
 
-## Важно
-- Это стартовый прототип, а не законченный автономный ассистент.
-- История диалога сейчас хранится только в памяти вкладки и пропадёт после перезагрузки.
-- Голосовой ввод через Web Speech API поддерживается не всеми версиями iOS/Safari; серверная транскрибация подготовлена отдельным endpoint `/api/transcribe`, но запись аудио из интерфейса ещё не подключена.
-- Клэв пока не выполняет внешние действия. Для этого потребуется система инструментов с allowlist, журналом действий, подтверждениями и ограничениями доступа.
-- API-ключ нельзя размещать во фронтенде или отправлять в переписке.
-- Перед публичным развёртыванием добавьте аутентификацию, rate limiting, CSRF/CORS-политику, защищённое хранение памяти и резервное копирование.
+## Next implementation steps
+1. Connect a secure backend endpoint for AI chat; keep provider keys on the server.
+2. Add server-side user identity and durable memory storage.
+3. Add voice input/output with explicit permissions.
+4. Implement the native iOS app and WidgetKit extension.
+
+
+## Lively pet update
+- Gentle idle floating and blink-like squash animation.
+- Feed, sleep, wake and play reactions.
+- Needs are saved locally and change gradually over time.
+- The chat remains a clearly marked placeholder; no AI API key is included.

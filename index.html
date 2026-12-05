@@ -1,37 +1,67 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#080d15"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon.svg"><link rel="stylesheet" href="/styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="KLEV AI — цифровой питомец и AI-компаньон">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./klev.png" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
   <title>KLEV AI</title>
 </head>
 <body>
-  <main class="app-shell">
-    <header class="topbar"><div class="brand"><span class="brand-mark">∞</span><div><b>KLEV</b><small>PERSONAL AI</small></div></div><span class="status"><i></i><span id="statusText">Локальный режим</span></span></header>
-    <section class="hero">
-      <div class="avatar-wrap" aria-label="Абстрактный аватар Клэва">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <svg class="creature" viewBox="0 0 240 210" role="img" aria-label="Силуэт чёрного мистического существа с голубыми глазами">
-          <defs><radialGradient id="fur"><stop stop-color="#26364a"/><stop offset=".65" stop-color="#111b29"/><stop offset="1" stop-color="#050910"/></radialGradient><filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-          <path d="M48 92 24 12 83 54 Q120 32 157 54 L216 12 193 99 Q214 142 181 177 Q150 205 111 192 Q55 196 34 151 Q23 122 48 92Z" fill="url(#fur)" stroke="#52657c" stroke-opacity=".45" stroke-width="2"/>
-          <path d="M55 79 39 29 82 64M185 79l17-50-43 35" fill="#0b1421" stroke="#354b63" stroke-width="2"/>
-          <path d="M68 112 Q91 91 112 111 Q91 126 68 112M128 111 Q151 91 174 112 Q151 126 128 111" fill="#07111d" stroke="#7bcfff" stroke-width="2" filter="url(#glow)"/>
-          <ellipse cx="91" cy="112" rx="4" ry="7" fill="#9be5ff"/><ellipse cx="151" cy="112" rx="4" ry="7" fill="#9be5ff"/>
-          <path d="M109 143 Q120 135 131 143 L120 153Z" fill="#7b9ab3"/><path d="M120 153 Q113 165 101 160M120 153Q127 165 139 160" fill="none" stroke="#667b90" stroke-width="2"/>
-          <path d="M80 178 Q120 192 160 178" fill="none" stroke="#31475e" stroke-width="3"/>
-          <path d="M120 44l8 13 15 2-11 10 3 15-15-7-14 7 3-15-11-10 15-2Z" fill="none" stroke="#6ecbff" stroke-opacity=".65"/>
-        </svg>
-        <div class="pulse"></div>
+  <main class="app">
+    <header class="topline">
+      <div class="brand"><span class="brand-mark">K</span><span>KLEV <small>AI</small></span></div>
+      <div class="level"><span class="level-number" id="level">3</span><span>lvl</span></div>
+    </header>
+
+    <section class="pet-card" aria-label="Клэв — цифровой питомец">
+      <div class="pet-status">
+        <div class="energy-bars" aria-label="Энергия">
+          <i class="filled"></i><i class="filled"></i><i class="filled"></i><i></i>
+        </div>
+        <div class="status-pill" id="status">HEY</div>
       </div>
-      <div class="hello"><p class="eyebrow">СИСТЕМА НА СВЯЗИ</p><h1>Я — Клэв.</h1><p id="subtitle">Твой персональный AI-помощник. С чего начнём?</p></div>
+
+      <button class="pet-tap" id="petTap" aria-label="Открыть разговор с Клэвом">
+        <img class="pet-image" src="./klev.png" alt="Клэв — чёрный пушистый шарик с большими глазами">
+      </button>
+
+      <div class="pet-message" id="petMessage">Я здесь.</div>
+      <nav class="pet-actions" aria-label="Действия с Клэвом">
+        <button class="action" id="feed" aria-label="Покормить" title="Покормить"><span class="action-icon">♥</span><small>Еда</small></button>
+        <button class="action" id="sleep" aria-label="Сон" title="Сон"><span class="action-icon">☾</span><small>Сон</small></button>
+        <button class="action" id="play" aria-label="Играть" title="Играть"><span class="action-icon">✳</span><small>Игра</small></button>
+      </nav>
     </section>
-    <section class="chat-panel" aria-label="Диалог с Клэвом">
-      <div id="messages" class="messages" aria-live="polite"><div class="message assistant"><span class="speaker">KLEV</span><p>Я на связи. Пока это ранняя версия: текстовый диалог уже подготовлен, голосовой ввод зависит от поддержки браузера, а внешние действия ещё не подключены.</p></div></div>
-      <div class="composer"><button id="micBtn" class="icon-btn" title="Голосовой ввод" aria-label="Голосовой ввод">⌁</button><textarea id="prompt" rows="1" placeholder="Напиши Клэву…"></textarea><button id="sendBtn" class="send-btn" aria-label="Отправить">↑</button></div>
-      <div class="footnote">Ключ API хранится только на сервере · AI-ответы могут ошибаться</div>
+
+    <section class="meters" aria-label="Состояние Клэва">
+      <div class="meter"><div class="meter-head"><span>Сытость</span><b id="foodValue">72%</b></div><div class="track"><i id="foodBar" style="width:72%"></i></div></div>
+      <div class="meter"><div class="meter-head"><span>Энергия</span><b id="energyValue">86%</b></div><div class="track"><i id="energyBar" style="width:86%"></i></div></div>
+      <div class="meter"><div class="meter-head"><span>Настроение</span><b id="moodValue">90%</b></div><div class="track"><i id="moodBar" style="width:90%"></i></div></div>
     </section>
-    <nav class="bottom-nav"><span class="active">◉ <small>Диалог</small></span><span>◇ <small>Память</small></span><span>⌘ <small>Задачи</small></span><span>⚙ <small>Настройки</small></span></nav>
+
+    <section class="chat-card" id="chat">
+      <div class="chat-heading"><div><span class="eyebrow">ТВОЙ КОМПАНЬОН</span><h1>Поговорим?</h1></div><span class="online-dot">● На связи</span></div>
+      <div class="messages" id="messages">
+        <div class="bubble assistant">Привет. Я Клэв. Пока знакомимся — расскажи, что у тебя сегодня?</div>
+      </div>
+      <form class="composer" id="chatForm">
+        <input id="messageInput" autocomplete="off" placeholder="Напиши Клэву..." aria-label="Сообщение Клэву">
+        <button type="submit" aria-label="Отправить">↑</button>
+      </form>
+      <p class="prototype-note" id="prototypeNote">Питомец уже реагирует на действия. Настоящий ИИ подключим отдельным безопасным серверным этапом.</p>
+    </section>
+
+    <footer> KLEV AI <span>•</span> цифровой питомец </footer>
   </main>
-  <script src="/app.js"></script>
-</body></html>
+  <script src="./app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    }
+  </script>
+</body>
+</html>
